@@ -131,7 +131,7 @@ Reviews are not enough. Also check demand, margin, compliance, and patents.
 
 ## Quality bar
 
-These are release targets. Measured results get filled in by the evaluation script.
+These are release targets for a full evaluation set. The measured column below stays 待测. `eval/run_eval.py` does not turn the 223-row sheet into Cohen’s κ, aspect F1, mixed-review polarity accuracy, or safety recall, and there is no model prediction for every row.
 
 | Metric | Target | Measured |
 |---|---|---|
@@ -141,11 +141,11 @@ These are release targets. Measured results get filled in by the evaluation scri
 | Polarity accuracy on mixed reviews | ≥ 0.85 | 待测 |
 | Safety recall | ≥ 0.95 | 待测 |
 
-The evaluation set has at least 200 reviews, and at least half are hard cases. Two people label them independently.
+The annotation sheet has 223 synthetic reviews. Annotator A, annotator B, and the adjudicated gold are filled on all 223 rows. At least half the rows are hard cases. Cohen’s κ has not been calculated. A separate comparison in `eval/results.md` covers only the owner-run extractions of H01-H20 and the verify outputs for H15, H16, and H20.
 
 ## Quick start
 
-The no-key demo replays cached AI results on the sample data and labels the output as a replay. It does not call a model. Analyzing your own data needs a configured cloud or local model. The prompts have not been run on a model yet (尚未测试 / not tested).
+The no-key demo replays cached AI results on the sample data and labels the output as a replay. It does not call a model. Analyzing your own data needs a configured cloud or local model. The owner ran extract-v0.1 on the 20 synthetic hard examples H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5, and ran verify-v0.1 on the three rechecked reviews H15, H16, and H20 with Gemini Neon and the authoritative Claude verify (t58). Those prompts were not run on the full 223-row sheet.
 
 ```bash
 python3 -m venv .venv
@@ -171,12 +171,14 @@ python -m playbook analyze --csv path/to/reviews.csv
 - [Taxonomy](templates/taxonomy.yaml)
 - [Hand-labeling notes](templates/labeling_prompt.md)
 - [Scoring sheet](templates/scoring_sheet.md)
-- [Extract prompt](prompts/extract.md) (`extract-v0.1`, 尚未测试 / not tested)
-- [Verify prompt](prompts/verify.md) (`verify-v0.1`, 尚未测试 / not tested)
-- [Annotation sheet](eval/annotation_sheet.csv) (synthetic, gold columns empty)
+- [Extract prompt](prompts/extract.md) (`extract-v0.1`, owner run on H01-H20)
+- [Verify prompt](prompts/verify.md) (`verify-v0.1`, owner run on H15, H16, H20)
+- [Annotation sheet](eval/annotation_sheet.csv) (synthetic; A 223/223, B 223/223, adjudicated 223/223)
+- [Adjudicated workbook](eval/annotation_sheet.xlsx) (标注表, 怎么填金标, 裁定说明)
 - [How to annotate](eval/annotation_sheet.md)
+- [Owner model outputs](eval/model_outputs/README.md)
 - [Evaluation script](eval/run_eval.py)
-- [Results](eval/results.md) (unmeasured metrics stay 待测)
+- [Results](eval/results.md) (full-sheet metrics stay 待测; H01-H20 and the three verify reviews are scored separately)
 - [20 hard-example drafts](eval/hard_examples_20_extractions.md)
 
 ## Data sources

@@ -1,6 +1,6 @@
 # 20 条难例：六项决定的前后对比（待确认）
 
-状态：抽取草稿，不是人工金标。20 条都是合成难例。
+状态：抽取草稿，不是人工金标。20 条都是合成难例。裁定金标在 `eval/annotation_sheet.csv` 的 `gold_adjudicated`。
 
 所有观点都有两处结构变化：字段 `consequence` 改为数组 `consequences`；`context.usageScenario` 改名为 `context.scenario`。这 20 条的场景原本都是空，所以场景值没有变。
 

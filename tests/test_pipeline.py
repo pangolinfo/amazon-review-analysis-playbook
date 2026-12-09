@@ -212,7 +212,10 @@ def test_replay_demo_is_labeled_and_keeps_other_on_worries(tmp_path, capsys):
     assert code == 0
     assert report.startswith("REPLAY / 回放")
     assert "没有调用模型" in report
-    assert "尚未测试 / not tested" in report
+    assert "Gemini 4 Neon" in report
+    assert "H01-H20" in report
+    assert "H15" in report
+    assert "尚未测试 / not tested" not in report
     assert "待测" in report
     assert "未记录" in report
     reviews = load_reviews_csv(ROOT / "samples" / "reviews.csv")
@@ -254,13 +257,22 @@ def test_replay_demo_is_labeled_and_keeps_other_on_worries(tmp_path, capsys):
     assert digest == hashlib.sha256(taxonomy_path().read_bytes()).hexdigest()
 
 
-def test_prompt_files_do_not_claim_a_tested_model():
+def test_prompt_files_record_the_owner_runs():
     prompts = load_prompts()
     assert prompts["extract"]["version"] == "extract-v0.1"
     assert prompts["verify"]["version"] == "verify-v0.1"
-    for prompt in prompts.values():
-        assert prompt["models_tested_note"] == "尚未测试 / not tested"
-        assert "尚未测试 / not tested" in prompt["text"]
+    extract_note = prompts["extract"]["models_tested_note"]
+    verify_note = prompts["verify"]["models_tested_note"]
+    assert "H01-H20" in extract_note
+    assert "Gemini 4 Neon" in extract_note
+    assert "Claude Sonnet 5.5" in extract_note
+    assert "not run on the 223-row annotation sheet" in extract_note
+    assert "H15, H16, and H20" in verify_note
+    assert "Gemini Neon" in verify_note
+    assert "t58" in verify_note
+    assert "not run on the 223-row annotation sheet" in verify_note
+    assert "尚未测试" not in prompts["extract"]["text"]
+    assert "尚未测试" not in prompts["verify"]["text"]
 
 
 def test_data_source_text_is_the_readme_and_csv_rejects_html(tmp_path):

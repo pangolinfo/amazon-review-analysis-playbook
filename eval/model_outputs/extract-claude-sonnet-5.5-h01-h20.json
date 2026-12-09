@@ -1,0 +1,831 @@
+{
+  "results": [
+    {
+      "reviewId": "H01",
+      "opinions": [
+        {
+          "reviewId": "H01",
+          "evidence": "杯子好看",
+          "start": 0,
+          "end": 4,
+          "aspect": "外观/整体",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": "500ml",
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H01",
+          "evidence": "但很重",
+          "start": 4,
+          "end": 7,
+          "aspect": "便携/重量",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": "500ml",
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H02",
+      "opinions": [
+        {
+          "reviewId": "H02",
+          "evidence": "价格便宜",
+          "start": 0,
+          "end": 4,
+          "aspect": "交易/价格",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": "黑色",
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H02",
+          "evidence": "但是味道很大",
+          "start": 5,
+          "end": 11,
+          "aspect": "材质/气味",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": "黑色",
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H03",
+      "opinions": [
+        {
+          "reviewId": "H03",
+          "evidence": "起初很好",
+          "start": 0,
+          "end": 4,
+          "aspect": "质量/整体",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "起初",
+            "variant": "20oz",
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H03",
+          "evidence": "一个月后坏了",
+          "start": 5,
+          "end": 11,
+          "aspect": "质量/耐久",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "functional_failure"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "一个月后",
+            "variant": "20oz",
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H04",
+      "opinions": [
+        {
+          "reviewId": "H04",
+          "evidence": "刚买时密封很好",
+          "start": 0,
+          "end": 7,
+          "aspect": "结构/密封",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "刚买时",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H04",
+          "evidence": "用了两周开始渗水",
+          "start": 8,
+          "end": 16,
+          "aspect": "结构/密封",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "functional_failure"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "用了两周",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H05",
+      "opinions": [
+        {
+          "reviewId": "H05",
+          "evidence": "盖子完全不漏水",
+          "start": 0,
+          "end": 7,
+          "aspect": "结构/密封",
+          "polarity": "positive",
+          "intensity": 3,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H06",
+      "opinions": [
+        {
+          "reviewId": "H06",
+          "evidence": "一点都不重",
+          "start": 0,
+          "end": 5,
+          "aspect": "便携/重量",
+          "polarity": "positive",
+          "intensity": 3,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H06",
+          "evidence": "也没有异味",
+          "start": 6,
+          "end": 11,
+          "aspect": "材质/气味",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H07",
+      "opinions": [
+        {
+          "reviewId": "H07",
+          "evidence": "真棒，两天就断了",
+          "start": 0,
+          "end": 8,
+          "aspect": "质量/耐久",
+          "polarity": "negative",
+          "intensity": 3,
+          "type": "defect",
+          "consequences": [
+            "functional_failure"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "两天",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H08",
+      "opinions": [
+        {
+          "reviewId": "H08",
+          "evidence": "质量真好，洗一次就掉色",
+          "start": 0,
+          "end": 11,
+          "aspect": "外观/颜色",
+          "polarity": "negative",
+          "intensity": 3,
+          "type": "defect",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": "洗一次",
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H09",
+      "opinions": [
+        {
+          "reviewId": "H09",
+          "evidence": "冷水没事",
+          "start": 0,
+          "end": 4,
+          "aspect": "结构/密封",
+          "polarity": "positive",
+          "intensity": 1,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": "冷水",
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "medium"
+        },
+        {
+          "reviewId": "H09",
+          "evidence": "热水就漏",
+          "start": 5,
+          "end": 9,
+          "aspect": "结构/密封",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "functional_failure"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": "热水",
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H10",
+      "opinions": [
+        {
+          "reviewId": "H10",
+          "evidence": "平放不漏",
+          "start": 0,
+          "end": 4,
+          "aspect": "结构/密封",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": "平放",
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H10",
+          "evidence": "一倾斜就洒",
+          "start": 5,
+          "end": 10,
+          "aspect": "结构/密封",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "functional_failure"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": "一倾斜",
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H11",
+      "opinions": [
+        {
+          "reviewId": "H11",
+          "evidence": "比上一个牌子轻",
+          "start": 0,
+          "end": 7,
+          "aspect": "便携/重量",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": "上一个牌子"
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H12",
+      "opinions": [
+        {
+          "reviewId": "H12",
+          "evidence": "保温不如我之前那个",
+          "start": 0,
+          "end": 9,
+          "aspect": "功能/保温",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "other",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": "500ml",
+            "condition": null,
+            "comparisonTarget": "我之前那个"
+          },
+          "experienced": "experienced",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "reviewId": "H13",
+      "opinions": [
+        {
+          "reviewId": "H13",
+          "evidence": "担心以后会掉漆",
+          "start": 0,
+          "end": 7,
+          "aspect": "外观/涂层",
+          "polarity": "negative",
+          "intensity": 1,
+          "type": "other",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": "黑色",
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "hypothetical",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H14",
+      "opinions": [
+        {
+          "reviewId": "H14",
+          "evidence": "如果天天用，可能会裂",
+          "start": 0,
+          "end": 10,
+          "aspect": "质量/耐久",
+          "polarity": "negative",
+          "intensity": 1,
+          "type": "other",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": "20oz",
+            "condition": "如果天天用",
+            "comparisonTarget": null
+          },
+          "experienced": "hypothetical",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H15",
+      "opinions": [
+        {
+          "reviewId": "H15",
+          "evidence": "杯子好",
+          "start": 0,
+          "end": 3,
+          "aspect": "质量/整体",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H15",
+          "evidence": "快递太慢",
+          "start": 4,
+          "end": 8,
+          "aspect": "服务/物流",
+          "polarity": "negative",
+          "intensity": 3,
+          "type": "logistics_service",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H16",
+      "opinions": [
+        {
+          "reviewId": "H16",
+          "evidence": "保温很棒",
+          "start": 0,
+          "end": 4,
+          "aspect": "功能/保温",
+          "polarity": "positive",
+          "intensity": 3,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H16",
+          "evidence": "颜色也喜欢",
+          "start": 5,
+          "end": 10,
+          "aspect": "外观/颜色",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H16",
+          "evidence": "但一周后杯盖开始漏水，把电脑包弄湿了",
+          "start": 11,
+          "end": 29,
+          "aspect": "结构/密封",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "functional_failure",
+            "property_damage"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "一周后",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H17",
+      "opinions": [
+        {
+          "reviewId": "H17",
+          "evidence": "처음엔 좋았는데",
+          "start": 0,
+          "end": 8,
+          "aspect": "质量/整体",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "처음엔",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H17",
+          "evidence": "한 달 후에 뚜껑에서 물이 새기 시작했어요",
+          "start": 9,
+          "end": 32,
+          "aspect": "结构/密封",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "functional_failure"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "한 달 후에",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H18",
+      "opinions": [
+        {
+          "reviewId": "H18",
+          "evidence": "Looks great",
+          "start": 0,
+          "end": 11,
+          "aspect": "外观/整体",
+          "polarity": "positive",
+          "intensity": 3,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H18",
+          "evidence": "but the lid leaks",
+          "start": 12,
+          "end": 29,
+          "aspect": "结构/密封",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "functional_failure"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H19",
+      "opinions": [
+        {
+          "reviewId": "H19",
+          "evidence": "现在不漏",
+          "start": 0,
+          "end": 4,
+          "aspect": "结构/密封",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "现在",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H19",
+          "evidence": "怕用久了会漏",
+          "start": 5,
+          "end": 11,
+          "aspect": "结构/密封",
+          "polarity": "negative",
+          "intensity": 1,
+          "type": "other",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "用久了",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "hypothetical",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H20",
+      "opinions": [
+        {
+          "reviewId": "H20",
+          "evidence": "太贴心了，杯盖边缘锋利得能割手",
+          "start": 0,
+          "end": 15,
+          "aspect": "结构/杯盖边缘",
+          "polarity": "negative",
+          "intensity": 3,
+          "type": "defect",
+          "consequences": [
+            "safety"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    }
+  ]
+}

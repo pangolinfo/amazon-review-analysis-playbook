@@ -2,11 +2,11 @@
 
 id: extract
 version: extract-v0.1
-models_tested: none
-models_tested_note: 尚未测试 / not tested
+models_tested: Gemini 4 Neon; Claude Sonnet 5.5
+models_tested_note: extract-v0.1 was run by the owner on the 20 synthetic hard examples H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5. It was not run on the 223-row annotation sheet.
 
-No model has been run against this prompt. Do not describe it as tested.
-尚未在任何模型上运行过本提示词。不要写成已测试。
+The owner ran this prompt on the 20 synthetic hard examples H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5. Outputs are in `eval/model_outputs/`. This prompt was not run on the 223-row annotation sheet.
+委托方在 20 条合成难例 H01-H20 上运行过本提示词，模型是 Gemini 4 Neon 和 Claude Sonnet 5.5。输出在 `eval/model_outputs/`。没有在 223 行标注表上运行。
 
 The normative field rules are `schema/opinion_unit.schema.json` and `docs/standard/annotation-guide.md`. This prompt restates them for a model call.
 

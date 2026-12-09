@@ -3,6 +3,7 @@
 The 20 hard-example opinions are copied from the owner's draft file and are
 not relabeled. The English README example is aligned by hand to that same
 table. Neither set is a live model run, and neither is a human gold label.
+Owner-run model outputs are stored under eval/model_outputs/.
 """
 
 from __future__ import annotations
@@ -21,7 +22,8 @@ ENGLISH_TEXT = (
 ENGLISH_ID = "README-EN-01"
 CACHE_LABEL = (
     "REPLAY / 回放. Cached draft extractions for the bundled sample. "
-    "Not a live model call. No model was tested. 尚未测试 / not tested."
+    "Not a live model call. This cache is not the owner-run Gemini 4 Neon "
+    "or Claude Sonnet 5.5 output."
 )
 
 
@@ -122,7 +124,12 @@ def build_replay_payload(root: Path | None = None) -> dict:
         "kind": "replay",
         "label": CACHE_LABEL,
         "models_tested": [],
-        "models_tested_note": "尚未测试 / not tested",
+        "models_tested_note": (
+            "This replay cache is not a model run. "
+            "extract-v0.1 was run by the owner on H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5. "
+            "verify-v0.1 was run on H15, H16, and H20. "
+            "Those outputs are stored under eval/model_outputs/ and are not this cache."
+        ),
         "prompt_version": "extract-v0.1",
         "model": None,
         "token_usage": None,

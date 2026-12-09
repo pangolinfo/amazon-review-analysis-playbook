@@ -1,4 +1,4 @@
-# Review analysis playbook: don't let the star rating speak for the customer
+# Ecommerce review analysis: don't let the star rating speak for the customer
 
 ![A four-star review can contain both praise and a complaint, so the opinions need to be separated](assets/hero-v2-en.png)
 

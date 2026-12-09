@@ -1,10 +1,12 @@
-# Review analysis playbook: don't let the star rating speak for the customer
+# Ecommerce review analysis: don't let the star rating speak for the customer
 
 ![A four-star review can contain both praise and a complaint, so the opinions need to be separated](assets/hero-v2-en.png)
 
 Use AI to split each review into separate opinions, keep the original wording as evidence, and turn those opinions into decisions about sourcing, iteration, and product development.
 
-[Quick start](#quick-start) | [Method](#method) | [Quality bar](#quality-bar) | [Data sources](#data-sources)
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md)
+
+[How to use](#how-to-use) | [Method](#method) | [Quality bar](#quality-bar) | [Data sources](#data-sources)
 
 ## Does this sound familiar?
 
@@ -141,30 +143,73 @@ These are release targets for a full evaluation set. The measured column below s
 | Polarity accuracy on mixed reviews | ≥ 0.85 | 待测 |
 | Safety recall | ≥ 0.95 | 待测 |
 
-The annotation sheet has 223 synthetic reviews. Annotator A, annotator B, and the adjudicated gold are filled on all 223 rows. At least half the rows are hard cases. Cohen’s κ has not been calculated. A separate comparison in `eval/results.md` covers only the owner-run extractions of H01-H20 and the verify outputs for H15, H16, and H20.
+The annotation sheet has 223 synthetic reviews. Annotator A, annotator B, and the adjudicated gold are filled on all 223 rows. At least half the rows are hard cases. Cohen’s κ has not been calculated. The owner ran extract-v0.1 on H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5, and ran verify-v0.1 on H15, H16, and H20 with Gemini Neon and the authoritative Claude verify (t58). Those two prompts were not run on the full 223-row sheet. A separate comparison in `eval/results.md` covers only that extraction and those three verify reviews.
 
-## Quick start
+## How to use
 
-The no-key demo replays cached AI results on the sample data and labels the output as a replay. It does not call a model. Analyzing your own data needs a configured cloud or local model. The owner ran extract-v0.1 on the 20 synthetic hard examples H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5, and ran verify-v0.1 on the three rechecked reviews H15, H16, and H20 with Gemini Neon and the authoritative Claude verify (t58). Those prompts were not run on the full 223-row sheet.
+Pick the job you are doing: replay the sample, analyze your own CSV, or label by hand. Which hard examples have already been run, and why the full sheet is still 待测, sits in the [Quality bar](#quality-bar).
+
+The command is still `python -m playbook`. `playbook` is the Python package name.
+
+### Sample replay: no API key
+
+Install from the repository root, then run the demo. It replays a cached result. It does not call a model, and it does not read a key.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
-python -m pytest
+python -m pip install -e .
 python -m playbook demo
-python eval/run_eval.py
 ```
 
-`python -m playbook demo` reads `samples/reviews.csv` and `samples/replay_cache.json`. The report starts with **REPLAY / 回放**. Token totals for that run are not measured. Pain-point priority P stays **待测** until you supply competitor share G and fix-ease E. The program does not invent them.
+`python -m playbook demo` reads `samples/reviews.csv` and `samples/replay_cache.json`. The first line of the report is **REPLAY / 回放**. The report says this is a cached replay on the sample and that no model was called. Model calls are 0. Token usage for that run is not recorded. When competitor share G and fix-ease E are missing, pain-point priority P is **待测**.
 
-To analyze your own CSV, copy `.env.example` to `.env` and set a cloud or local OpenAI-compatible model. Keep keys in the environment. This repository does not scrape Amazon HTML.
+### Analyze your own review CSV
+
+Keep the file on your machine. The columns match `samples/reviews.csv`:
+
+`platform`, `productId`, `reviewId`, `star`, `date`, `title`, `content`, `purchased`, `variant`
+
+The header has to include `platform`, `productId`, `reviewId`, and `content`. `platform`, `productId`, and `reviewId` cannot be empty. `star` is from 1 to 5, or leave it blank. `date`, `title`, `purchased`, and `variant` can be blank too. For `purchased`, `true`, `yes`, and `1` mean purchased; `false`, `no`, and `0` mean not purchased. Any other text is treated as “not provided”. Only a local path is accepted. This repository does not scrape Amazon HTML.
+
+Copy `.env.example` to `.env` in the repository root and point it at a cloud or local OpenAI-compatible model:
+
+- `PLAYBOOK_API_KEY`
+- `PLAYBOOK_API_BASE`
+- `PLAYBOOK_MODEL_EXTRACT`
+- `PLAYBOOK_MODEL_VERIFY`
+
+The run will not start without the first three. If `PLAYBOOK_MODEL_VERIFY` is empty, verification uses the extract model. The program reads `.env` from the repository root. If the same variable is already in the environment, that value wins. Keep keys in the environment. Do not put them in code, and do not commit `.env`.
+
+The dollar cap and the token cap in `.env.example` can stay empty. That file does not set a token price. If `PLAYBOOK_COST_CAP_USD` is set and the prices are not, the run stops instead of guessing a price.
 
 ```bash
 python -m playbook analyze --csv path/to/reviews.csv
 ```
 
-- [Chinese README](README.zh-CN.md)
+You can leave `--category` off. The default is `drinkware_tumbler`, which is also the only category in `templates/taxonomy.yaml` today. The report starts with **LIVE / 实时分析**, meaning a configured model was called.
+
+### No code
+
+Split a small set of reviews with `templates/labeling_prompt.md`, and score priority with `templates/scoring_sheet.md`. Those two files are enough. You do not need the install or the commands above.
+
+### Tests and the eval script
+
+The three paths above do not need the tests. When you want to check the code locally, install the dev extra:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+python eval/run_eval.py
+```
+
+What that eval script covers is in the [Quality bar](#quality-bar).
+
+### Related files
+
+- [简体中文](README.zh-CN.md)
+- [日本語](README.ja.md)
+- [Deutsch](README.de.md)
 - [Annotation guide](docs/standard/annotation-guide.md)
 - [Opinion schema](schema/opinion_unit.schema.json)
 - [Review schema](schema/review.schema.json)
@@ -195,6 +240,6 @@ You can import your own CSV. For live data, the maintainer of this repository, P
 
 Why not just use stars? A star rating is an overall verdict. It doesn’t say which part is good and which part is bad.
 
-Can I use this without writing code? Yes. Use the labeling prompt and the scoring sheet in templates to label a small set of reviews by hand.
+Can I use this without writing code? Yes. Follow the hand-labeling path in [How to use](#how-to-use): `templates/labeling_prompt.md` and `templates/scoring_sheet.md`.
 
 What changes when I switch categories? Replace the aspect list and the severity definitions, then sample again and re-evaluate.

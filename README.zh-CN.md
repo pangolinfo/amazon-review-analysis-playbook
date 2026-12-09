@@ -1,10 +1,12 @@
-# 评论分析手册：别让星级替用户说话
+# 电商评论分析：别让星级替用户说话
 
 ![一条四星评论里同时有好评和差评，需要拆开识别](assets/hero-v2-zh.png)
 
 用 AI 把每条评论拆成独立观点，附原文证据，再转成选品、迭代和产品开发决策。
 
-[快速开始](#快速开始) | [方法论](#方法论) | [质量标准](#质量标准) | [数据源](#数据源)
+[English](README.md) | **简体中文** | [日本語](README.ja.md) | [Deutsch](README.de.md)
+
+[使用方法](#使用方法) | [方法论](#方法论) | [质量标准](#质量标准) | [数据源](#数据源)
 
 ## 你是不是也遇到过这些问题
 
@@ -141,30 +143,73 @@ F 为该痛点负面提及率除以本次最高值。S 为严重度 1–5。G �
 | 混合评论的倾向准确率 | ≥ 0.85 | 待测 |
 | 安全问题召回率 | ≥ 0.95 | 待测 |
 
-标注表有 223 条合成评论。标注人 A、标注人 B 和裁定金标都是 223/223。难例不少于一半。Cohen’s κ 没有计算。`eval/results.md` 里另有一节，只对照委托方在 H01-H20 上的抽取，以及 H15、H16、H20 的复核。
+标注表有 223 条合成评论。标注人 A、标注人 B 和裁定金标都是 223/223。难例不少于一半。Cohen’s κ 没有计算。委托方用 Gemini 4 Neon 和 Claude Sonnet 5.5 在 H01-H20 上运行了 extract-v0.1，并用 Gemini Neon 和权威 Claude 复核（t58）在 H15、H16、H20 上运行了 verify-v0.1。这两条提示词都没有在整张 223 行标注表上运行。`eval/results.md` 里另有一节，只对照这次抽取和这三条复核。
 
-## 快速开始
+## 使用方法
 
-不需要 API Key 的演示，会在样例数据上回放缓存结果，并在输出里标明这是回放。演示不调用模型。分析自己的数据时，需要配置云端或本地模型。委托方用 Gemini 4 Neon 和 Claude Sonnet 5.5 在 20 条合成难例 H01-H20 上运行了 extract-v0.1，并用 Gemini Neon 和权威 Claude 复核（t58）在 H15、H16、H20 上运行了 verify-v0.1。这两条提示词都没有在整张 223 行标注表上运行。
+按你要做的事选一条：回放样例、分析自己的 CSV，或手工打标。模型跑过的难例和整表待测状态在[质量标准](#质量标准)。
+
+命令仍是 `python -m playbook`。`playbook` 是现在的 Python 包名。
+
+### 样例演示：不需要 API Key
+
+在仓库根目录安装后运行。这条命令回放已经缓存的结果，不调用模型，也不读密钥。
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
-python -m pytest
+python -m pip install -e .
 python -m playbook demo
-python eval/run_eval.py
 ```
 
-`python -m playbook demo` 读取 `samples/reviews.csv` 和 `samples/replay_cache.json`。报告开头是 **REPLAY / 回放**。这次运行的令牌用量不记。竞品占比 G 和改造容易度 E 没提供时，痛点优先级 P 写 **待测**，程序不会编造这两个数。
+`python -m playbook demo` 读取 `samples/reviews.csv` 和 `samples/replay_cache.json`。报告第一行是 **REPLAY / 回放**，并写明这是样例数据上的缓存结果回放，没有调用模型。模型调用次数是 0，令牌用量记为未记录。竞品占比 G 和改造容易度 E 没提供时，痛点优先级 P 写 **待测**。
 
-分析自己的 CSV 时，把 `.env.example` 复制为 `.env`，填云端或本地的 OpenAI 兼容模型。密钥只放环境变量。本仓库不抓取亚马逊 HTML。
+### 分析自己的评论 CSV
+
+CSV 放在本机，列与 `samples/reviews.csv` 一致：
+
+`platform`、`productId`、`reviewId`、`star`、`date`、`title`、`content`、`purchased`、`variant`
+
+表头里必须有 `platform`、`productId`、`reviewId`、`content`，前三个不能空。`star` 写 1 到 5，没有就留空。`date`、`title`、`purchased`、`variant` 也可以留空。`purchased` 写成 `true`、`yes`、`1` 表示已购买，`false`、`no`、`0` 表示未购买；别的写法会当成没有这项信息。只接受本地路径，不抓取亚马逊 HTML。
+
+在仓库根目录把 `.env.example` 复制为 `.env`，配置云端或本地的 OpenAI 兼容模型：
+
+- `PLAYBOOK_API_KEY`
+- `PLAYBOOK_API_BASE`
+- `PLAYBOOK_MODEL_EXTRACT`
+- `PLAYBOOK_MODEL_VERIFY`
+
+至少要填前三项，否则分析不会启动。`PLAYBOOK_MODEL_VERIFY` 留空时，复核用抽取模型。程序读取仓库根目录的 `.env`；同名变量如果已经在环境里，以环境里的为准。密钥只放环境变量，不要写进代码，也不要提交 `.env`。
+
+`.env.example` 里的美元上限和令牌上限可以不填。这份示例不写单价。只填了 `PLAYBOOK_COST_CAP_USD`、没填单价时，程序会拒绝启动，不会猜一个价格。
 
 ```bash
 python -m playbook analyze --csv path/to/reviews.csv
 ```
 
-- [英文说明](README.md)
+`--category` 可以不写，默认是 `drinkware_tumbler`，也是 `templates/taxonomy.yaml` 里目前唯一的品类。报告开头是 **LIVE / 实时分析**，表示这次调用了配置好的模型。
+
+### 没有开发能力
+
+按 `templates/labeling_prompt.md` 的手工打标说明拆评论，用 `templates/scoring_sheet.md` 的评分表算优先级。处理少量评论时，这两份就够，不必安装，也不必跑上面的命令。
+
+### 要跑测试和评测脚本时
+
+上面三条都不依赖测试。需要在本机核对时再装开发依赖：
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+python eval/run_eval.py
+```
+
+评测脚本的范围见[质量标准](#质量标准)。
+
+### 相关文件
+
+- [English](README.md)
+- [日本語](README.ja.md)
+- [Deutsch](README.de.md)
 - [标注规范](docs/standard/annotation-guide.md)
 - [观点 Schema](schema/opinion_unit.schema.json)
 - [评论 Schema](schema/review.schema.json)
@@ -195,6 +240,6 @@ python -m playbook analyze --csv path/to/reviews.csv
 
 为什么不直接用星级？ 星级是整体评价，说不清哪个部件好、哪个部件差。
 
-没有开发能力能用吗？ 可以用 templates 里的打标提示词和评分表手工操作少量评论。
+没有开发能力能用吗？ 可以。按[使用方法](#使用方法)里的手工打标，用 `templates/labeling_prompt.md` 和 `templates/scoring_sheet.md` 处理少量评论。
 
 换品类要改什么？ 换方面词表和严重度定义，并重新抽样评测。

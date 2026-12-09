@@ -66,7 +66,7 @@
         "suggestion",
         "other"
       ],
-      "description": "Required. No null. advantage=优势, used for a pure positive selling point. defect=缺陷. unmet_need=未满足需求. expectation_mismatch=预期不符. logistics_service=物流服务. suggestion=建议. other=其他, used for a neutral statement that fits none of the other types."
+      "description": "Required. No null. advantage=优势, used for a pure positive selling point. defect=缺陷. unmet_need=未满足需求. expectation_mismatch=预期不符. logistics_service=物流服务. suggestion=建议. other=其他, used for a neutral statement that fits none of the other types. A worry or hypothesis that cannot be placed in a more specific type is other."
     },
     "consequences": {
       "type": "array",

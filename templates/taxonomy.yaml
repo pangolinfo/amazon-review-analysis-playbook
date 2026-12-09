@@ -1,0 +1,67 @@
+# Closed vocabulary. Out-of-vocabulary aspects are not added by the pipeline.
+# A human edits this file after confirming a pending label.
+# 词表是封闭的。流水线不会把词表外的方面自动写进来。
+
+version: taxonomy-v0.1
+closed_vocabulary: true
+min_reviews_for_conclusion: 30
+
+# Default consequence scores from the README. A category may override them.
+severity:
+  none: 1
+  inconvenience: 2
+  functional_failure: 3
+  return: 4
+  property_damage: 4
+  safety: 5
+
+# P = 100 × (0.4F + 0.3S/5 + 0.2G + 0.1E/5). Weights may change.
+priority_weights:
+  F: 0.4
+  S: 0.3
+  G: 0.2
+  E: 0.1
+
+generic:
+  description: Cross-category aspect layer. Included in every run.
+  aspects:
+    - {id: quality.overall, path: 质量/整体}
+    - {id: quality.durability, path: 质量/耐久}
+    - {id: appearance.overall, path: 外观/整体}
+    - {id: appearance.color, path: 外观/颜色}
+    - {id: appearance.coating, path: 外观/涂层}
+    - {id: portability.weight, path: 便携/重量}
+    - {id: material.odor, path: 材质/气味}
+    - {id: transaction.price, path: 交易/价格}
+    - {id: service.logistics, path: 服务/物流}
+    - {id: service.support, path: 服务/客服}
+    - {id: expectation.description, path: 预期/描述}
+
+categories:
+  drinkware_tumbler:
+    name: Drinkware / tumbler
+    name_zh: 杯具 / 随行杯
+    description: Example category for the README tumbler review. Not a universal catalog.
+    min_reviews_for_conclusion: 30
+    severity:
+      none: 1
+      inconvenience: 2
+      functional_failure: 3
+      return: 4
+      property_damage: 4
+      safety: 5
+    priority_weights:
+      F: 0.4
+      S: 0.3
+      G: 0.2
+      E: 0.1
+    aspects:
+      - {id: function.insulation, path: 功能/保温}
+      - {id: function.cold_retention, path: 功能/保冷}
+      - {id: structure.seal, path: 结构/密封}
+      - {id: structure.lid, path: 结构/杯盖}
+      - {id: structure.lid_edge, path: 结构/杯盖边缘}
+      - {id: structure.body, path: 结构/杯身}
+      - {id: capacity.volume, path: 容量/容量}
+      - {id: use.cleaning, path: 使用/清洁}
+      - {id: use.carry, path: 使用/携带}

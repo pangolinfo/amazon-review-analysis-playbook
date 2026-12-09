@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "opinion_unit.schema.json",
+  "title": "OpinionUnit",
+  "description": "One opinion extracted from one review. evidence must be a contiguous substring of the review analysis text, and analysis_text[start:end] must equal evidence. Offsets are 0-based, end-exclusive, counted in Unicode code points.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reviewId",
+    "evidence",
+    "start",
+    "end",
+    "aspect",
+    "polarity",
+    "intensity",
+    "type",
+    "consequences",
+    "context",
+    "experienced",
+    "confidence"
+  ],
+  "properties": {
+    "reviewId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable id of the source review. Not generated from the opinion text."
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Contiguous span copied from the original review. Do not rewrite, translate, or normalize it."
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Inclusive start offset in the review analysis text, Unicode code points."
+    },
+    "end": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Exclusive end offset. end > start, and analysis_text[start:end] == evidence."
+    },
+    "aspect": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Two-level aspect, 'level1/level2', for example '结构/密封'. If the aspect is outside the taxonomy, record the proposed label and put it on a pending list. A human confirms it before it is added to the taxonomy."
+    },
+    "polarity": {
+      "type": "string",
+      "enum": ["positive", "negative", "neutral", "uncertain"],
+      "description": "positive=正面, negative=负面, neutral=中性, uncertain=不确定."
+    },
+    "intensity": {
+      "type": "integer",
+      "enum": [1, 2, 3],
+      "description": "Strength of the opinion, not the star rating, and not severity S. 1=mild, 2=clear, 3=strong."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "advantage",
+        "defect",
+        "unmet_need",
+        "expectation_mismatch",
+        "logistics_service",
+        "suggestion",
+        "other"
+      ],
+      "description": "Required. No null. advantage=优势, used for a pure positive selling point. defect=缺陷. unmet_need=未满足需求. expectation_mismatch=预期不符. logistics_service=物流服务. suggestion=建议. other=其他, used for a neutral statement that fits none of the other types."
+    },
+    "consequences": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "none",
+          "inconvenience",
+          "functional_failure",
+          "return",
+          "property_damage",
+          "safety"
+        ]
+      },
+      "description": "none=无, inconvenience=不便, functional_failure=功能失效, return=退货, property_damage=财物损失, safety=安全. none cannot appear together with any other value.",
+      "allOf": [
+        {
+          "if": {
+            "contains": { "const": "none" }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        }
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario",
+        "usageDuration",
+        "variant",
+        "condition",
+        "comparisonTarget"
+      ],
+      "properties": {
+        "scenario": {
+          "type": ["string", "null"],
+          "description": "使用场景. null if the review does not mention it. Do not infer."
+        },
+        "usageDuration": {
+          "type": ["string", "null"],
+          "description": "使用时长, e.g. '一周后'. null if not mentioned. Do not infer."
+        },
+        "variant": {
+          "type": ["string", "null"],
+          "description": "变体, such as color, size, model. May be copied from the review record's optional metadata field variant. null if neither the text nor the metadata states it. Do not infer."
+        },
+        "condition": {
+          "type": ["string", "null"],
+          "description": "触发条件, e.g. '热水'. null if not mentioned. Do not infer."
+        },
+        "comparisonTarget": {
+          "type": ["string", "null"],
+          "description": "比较对象, e.g. '上一个牌子'. null if not mentioned. Do not infer."
+        }
+      }
+    },
+    "experienced": {
+      "type": "string",
+      "enum": ["experienced", "hypothetical", "reported"],
+      "description": "experienced=亲身经历, hypothetical=担心或假设, reported=转述. hypothetical and reported opinions are kept, but they are excluded from the negative mention rate and from defect frequency. If they involve safety, send them to human review. A phenomenon in the same sentence that has already happened is a separate opinion with experienced=experienced."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Extractor confidence. low goes to the review queue. If it is unclear whether the sentence is sarcasm, set confidence to low and send it to the review queue."
+    }
+  }
+}

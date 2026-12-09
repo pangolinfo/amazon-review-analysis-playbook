@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "review.schema.json",
+  "title": "Review",
+  "description": "Unified review record. variant is optional metadata, such as color, size, or model. It is not inferred from the review text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["platform", "productId", "reviewId", "star", "date", "title", "content"],
+  "properties": {
+    "platform": { "type": "string", "minLength": 1 },
+    "productId": { "type": "string", "minLength": 1 },
+    "reviewId": { "type": "string", "minLength": 1 },
+    "star": {
+      "type": ["number", "null"],
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Normalized star rating from 1 to 5. null if the source has no star."
+    },
+    "date": { "type": ["string", "null"] },
+    "title": { "type": ["string", "null"] },
+    "content": { "type": "string" },
+    "purchased": { "type": ["boolean", "null"] },
+    "variant": {
+      "type": ["string", "null"],
+      "description": "Optional variant from source metadata, such as color, size, or model. null if the source does not provide it."
+    }
+  }
+}

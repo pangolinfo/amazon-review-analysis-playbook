@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "review-analysis-playbook"
+version = "0.1.0"
+description = "Opinion-level review analysis method and standard. Not star ratings or whole-review sentiment counts."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "jsonschema>=4.21",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+playbook = "playbook.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["playbook*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

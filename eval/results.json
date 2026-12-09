@@ -1,0 +1,114 @@
+{
+  "gold_columns_empty": true,
+  "models_tested_note": "尚未测试 / not tested",
+  "model_calls": 0,
+  "quality": [
+    {
+      "method": "stars only",
+      "metric": "whole-review sentiment accuracy vs gold",
+      "metric_zh": "相对金标的整条倾向准确率",
+      "target": "—",
+      "measured": "待测",
+      "note": "金标列为空，未计算。"
+    },
+    {
+      "method": "keywords",
+      "metric": "aspect F1 vs gold",
+      "metric_zh": "方面 F1",
+      "target": "≥ 0.80",
+      "measured": "待测",
+      "note": "关键词规则只是对照基线，不做否定处理。金标列为空，未计算。"
+    },
+    {
+      "method": "keywords",
+      "metric": "polarity accuracy on mixed reviews vs gold",
+      "metric_zh": "混合评论的倾向准确率",
+      "target": "≥ 0.85",
+      "measured": "待测",
+      "note": "金标列为空，未计算。"
+    },
+    {
+      "method": "opinion-level AI",
+      "metric": "evidence found in source text",
+      "metric_zh": "证据可在原文中找到",
+      "target": "100%",
+      "measured": "33/33",
+      "note": "只检查 20 条抽取草稿的偏移。不是模型测试，也不是人工金标。标注表上没有观点预测。"
+    },
+    {
+      "method": "opinion-level AI",
+      "metric": "live run on the annotation sheet",
+      "metric_zh": "标注表上的模型运行",
+      "target": "—",
+      "measured": "待测",
+      "note": "未配置模型。提示词状态：尚未测试 / not tested。无密钥回放缓存不覆盖这张标注表。"
+    },
+    {
+      "method": "opinion-level AI",
+      "metric": "Cohen's kappa",
+      "metric_zh": "人工标注一致性（Cohen’s κ）",
+      "target": "≥ 0.70",
+      "measured": "待测",
+      "note": "需要两名标注者。金标列为空，未计算。"
+    },
+    {
+      "method": "opinion-level AI",
+      "metric": "aspect F1",
+      "metric_zh": "方面识别 F1",
+      "target": "≥ 0.80",
+      "measured": "待测",
+      "note": "金标列为空，未计算。"
+    },
+    {
+      "method": "opinion-level AI",
+      "metric": "polarity accuracy on mixed reviews",
+      "metric_zh": "混合评论的倾向准确率",
+      "target": "≥ 0.85",
+      "measured": "待测",
+      "note": "金标列为空，未计算。"
+    },
+    {
+      "method": "opinion-level AI",
+      "metric": "safety recall",
+      "metric_zh": "安全问题召回率",
+      "target": "≥ 0.95",
+      "measured": "待测",
+      "note": "金标列为空，未计算。"
+    }
+  ],
+  "draft_evidence": {
+    "dataset": "eval/hard_examples_20_extractions.json",
+    "scope": "draft extraction offsets, not a model test and not human gold",
+    "checked": 33,
+    "failed": 0,
+    "measured": "33/33",
+    "failures": []
+  },
+  "counts": {
+    "sheet_rows": 223,
+    "hard_rows": 164,
+    "hard_ratio": 0.7354260089686099,
+    "gold_cells_filled": 0,
+    "stars_only_labels": {
+      "positive": 90,
+      "neutral": 44,
+      "negative": 89
+    },
+    "keyword_hit_count": 77,
+    "keyword_negation_false_hit_count": 13
+  },
+  "worked_example": {
+    "review_id": "H05",
+    "content": "盖子完全不漏水。",
+    "stars_only": "positive",
+    "keyword_hits": [
+      {
+        "aspect": "结构/密封",
+        "polarity": "negative",
+        "keyword": "漏",
+        "negation_handled": false
+      }
+    ],
+    "opinion_level_ai": "待测"
+  }
+}

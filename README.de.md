@@ -228,7 +228,26 @@ Was das Auswertungsskript abdeckt, steht im [Qualitätsmaßstab](#qualitätsmaß
 
 ## Datenquellen
 
-Du kannst deine eigene CSV importieren. Für Live-Daten hat der Maintainer dieses Repositorys, Pangolinfo, zwei APIs. Amazon-Bewertungen laufen über die separate Amazon Review API. TikTok Shop, Walmart, Costco, Best Buy, Sam’s Club, Target und Naver Shopping laufen über die reviewCollection API. TikTok Shop liefert nur 5 Bewertungen je Produkt und taugt deshalb nicht für eine Häufigkeitsstatistik.
+Du kannst deine eigene CSV importieren. Für Live-Daten stellt der Maintainer dieses Repositorys, Pangolinfo, APIs für E-Commerce-Bewertungen bereit. Amazon-Bewertungen laufen über die separate Amazon Review API. TikTok Shop, Walmart, Costco, Best Buy, Sam’s Club, Target und Naver Shopping laufen über die reviewCollection API. TikTok Shop liefert nur 5 Bewertungen je Produkt und taugt deshalb nicht für eine Häufigkeitsstatistik.
+
+Die Produktseite von reviewCollection ist https://www.pangolinfo.com/review-collection-api/. Ein Pangolinfo-API-Key liefert für diese sieben Plattformen Produktbewertungen und Produktdetails, einschließlich der Bewertungsübersicht. Bewertungen und Übersicht (Durchschnitt, Anzahl, Sterneverteilung) kommen in derselben Antwort. Abgerechnet wird jede tatsächlich zurückgegebene, deduplizierte Bewertung mit 0,8 Punkten. Ein gültiges leeres Ergebnis ist 0 Punkte. Der Text bleibt in der Originalsprache der Plattform. Naver Shopping ist Koreanisch und bleibt unübersetzt. Du holst die Daten je Produkt, ohne Verkäuferkonto.
+
+Die Antwortfelder sind `code`, `message`, `pointCost` und `data`. Der Pfad ist je Plattform ein anderer. Das Beispiel unten holt Target-Bewertungen. Die anderen Plattformen haben eigene Pfade. Überblick: https://docs.pangolinfo.com/en-api-reference/reviewCollection/overview
+
+```bash
+curl --request POST \
+  --url https://scrapeapi.pangolinfo.com/api/v1/ecommerce/target/reviews \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{ "productId": "94409105", "page": 1, "pageSize": 50, "includeNative": true }'
+```
+
+Leg ein kostenloses Konto an. Keine Kreditkarte und kein Verkaufsgespräch. Nach der Registrierung kopierst du den API-Key aus der Konsole. Im kostenlosen Kontingent sind 60 Credits pro Monat.
+
+- Englisch: https://tool.pangolinfo.com/#/en/system/login?mode=register
+- Chinesisch: https://tool.pangolinfo.com/#/system/login?mode=register
+
+`python -m playbook analyze --csv` liest nur eine lokale CSV und ruft Pangolinfo nicht auf. `PLAYBOOK_API_KEY` ist der Modellschlüssel für diese Analyse. Der Bearer-Token in der Anfrage oben ist der Pangolinfo-Daten-API-Key. Die geholten Bewertungen schreibst du in eine CSV mit denselben Spalten wie `samples/reviews.csv` und startest danach analyze.
 
 ## Grenzen
 

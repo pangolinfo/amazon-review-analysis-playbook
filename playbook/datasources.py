@@ -1,7 +1,7 @@
 """Data-source wording.
 
-Live API facts are the Data sources section of the README, copied out of that
-file at read time. This module does not add endpoints, prices, or credit costs.
+The CLI prints the Data sources section of the English README.
+This module copies that section and does not invent endpoints or prices.
 """
 
 from __future__ import annotations

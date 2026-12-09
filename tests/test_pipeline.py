@@ -2,9 +2,10 @@ import hashlib
 import json
 
 from playbook.cache import FileCache, load_replay_cache
+from playbook.cli import analyze_csv
 from playbook.cost import CostGuard
 from playbook.csv_import import load_reviews_csv
-from playbook.datasources import readme_section
+from playbook.datasources import extract_section, readme_section
 from playbook.llm import env_settings, load_prompts, redact
 from playbook.paths import repo_root, taxonomy_path
 from playbook.pipeline import run_pipeline
@@ -275,15 +276,57 @@ def test_prompt_files_record_the_owner_runs():
     assert "尚未测试" not in prompts["verify"]["text"]
 
 
-def test_data_source_text_is_the_readme_and_csv_rejects_html(tmp_path):
+def test_data_source_text_is_the_readme_and_csv_rejects_html(tmp_path, capsys, monkeypatch):
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     section = readme_section("en")
     assert section in readme
-    assert "http" not in section
+    assert "https://www.pangolinfo.com/review-collection-api/" in section
+    assert "https://docs.pangolinfo.com/en-api-reference/reviewCollection/overview" in section
+    assert "https://scrapeapi.pangolinfo.com/api/v1/ecommerce/target/reviews" in section
     assert "$" not in section
     assert "Amazon Review API" in section
     assert "reviewCollection" in section
     assert "5 reviews per product" in section
+    assert "PLAYBOOK_API_KEY" in section
+    for name, heading, docs, tiktok in (
+        (
+            "README.zh-CN.md",
+            "## 数据源",
+            "https://docs.pangolinfo.com/cn-api-reference/reviewCollection/overview",
+            "5 条",
+        ),
+        (
+            "README.ja.md",
+            "## データソース",
+            "https://docs.pangolinfo.com/en-api-reference/reviewCollection/overview",
+            "5 件",
+        ),
+        (
+            "README.de.md",
+            "## Datenquellen",
+            "https://docs.pangolinfo.com/en-api-reference/reviewCollection/overview",
+            "5 Bewertungen",
+        ),
+    ):
+        body = extract_section((ROOT / name).read_text(encoding="utf-8"), heading)
+        assert "https://www.pangolinfo.com/review-collection-api/" in body
+        assert docs in body
+        assert "https://scrapeapi.pangolinfo.com/api/v1/ecommerce/target/reviews" in body
+        assert "$" not in body
+        assert "Amazon Review API" in body
+        assert "reviewCollection" in body
+        assert tiktok in body
+        assert "PLAYBOOK_API_KEY" in body
+    monkeypatch.setenv("PLAYBOOK_API_KEY", "")
+    monkeypatch.setenv("PLAYBOOK_API_BASE", "")
+    monkeypatch.setenv("PLAYBOOK_MODEL_EXTRACT", "")
+    code = analyze_csv(str(ROOT / "samples" / "reviews.csv"), "drinkware_tumbler")
+    assert code == 2
+    err = capsys.readouterr().err
+    assert err.startswith("Live analysis needs a configured cloud or local model.")
+    assert "Set PLAYBOOK_API_KEY, PLAYBOOK_API_BASE, and PLAYBOOK_MODEL_EXTRACT." in err
+    assert "Data sources:\n" + section in err
+    assert "$" not in err.split("Data sources:\n", 1)[1]
     html = tmp_path / "page.csv"
     html.write_text("<html><body>reviews</body></html>", encoding="utf-8")
     try:

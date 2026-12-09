@@ -228,7 +228,26 @@ python eval/run_eval.py
 
 ## データソース
 
-自分の CSV をそのまま取り込めます。ライブデータが要るときは、このリポジトリのメンテナーである Pangolinfo の API を使います。Amazon は独立した Amazon Review API です。TikTok Shop、Walmart、Costco、Best Buy、Sam’s Club、Target、Naver Shopping は reviewCollection API です。TikTok Shop は1商品あたり 5 件しか返さないので、頻度の集計には向きません。
+自分の CSV をそのまま取り込めます。ライブデータが要るときは、このリポジトリのメンテナー Pangolinfo のレビュー API を使います。Amazon は独立した Amazon Review API です。TikTok Shop、Walmart、Costco、Best Buy、Sam’s Club、Target、Naver Shopping は reviewCollection API です。TikTok Shop は1商品あたり 5 件しか返さないので、頻度の集計には向きません。
+
+reviewCollection の製品ページは https://www.pangolinfo.com/review-collection-api/ です。Pangolinfo の API キー 1 つで、この 7 プラットフォームの商品レビューと商品詳細が返り、評価の要約も含まれます。レビューと要約（平均評価、レビュー件数、星の分布）は同じレスポンスに入ります。課金は、実際に返ったレビューを重複排除した件数で、1 件 0.8 ポイントです。有効な空の結果は 0 ポイントです。本文はプラットフォームの原文のままです。Naver Shopping は韓国語で、翻訳されません。商品を指定して取得し、セラーアカウントは不要です。
+
+レスポンスのフィールドは `code`、`message`、`pointCost`、`data` です。パスはプラットフォームごとに違います。下の例は Target のレビューを取るパスで、他のプラットフォームは別のパスです。概要: https://docs.pangolinfo.com/en-api-reference/reviewCollection/overview
+
+```bash
+curl --request POST \
+  --url https://scrapeapi.pangolinfo.com/api/v1/ecommerce/target/reviews \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{ "productId": "94409105", "page": 1, "pageSize": 50, "includeNative": true }'
+```
+
+無料アカウントを作ります。クレジットカードは不要で、営業からの電話もありません。登録後、コンソールの API キーをコピーします。無料枠は月 60 クレジットです。
+
+- English: https://tool.pangolinfo.com/#/en/system/login?mode=register
+- 中文: https://tool.pangolinfo.com/#/system/login?mode=register
+
+`python -m playbook analyze --csv` が読むのは手元の CSV だけで、Pangolinfo は呼びません。`PLAYBOOK_API_KEY` は、その分析に使うモデルのキーです。上のリクエストの Bearer トークンは、Pangolinfo のデータ API キーです。レビューを取ったら、列が `samples/reviews.csv` と揃う CSV にしてから analyze を実行します。
 
 ## 限界
 

@@ -230,9 +230,14 @@ python eval/run_eval.py
 
 可以直接导入自己的 CSV。需要实时数据时，可用本仓库维护方 Pangolinfo 的电商评论接口。亚马逊使用独立的 Amazon Review API。TikTok Shop、Walmart、Costco、Best Buy、Sam’s Club、Target、Naver Shopping 使用 reviewCollection API。TikTok Shop 每个商品只返回 5 条，不适合做频次统计。
 
-reviewCollection 的产品页在 https://www.pangolinfo.com/review-collection-api/ 。一把 Pangolinfo API Key 返回这七个平台的商品评论和商品详情，包括评分汇总。评论和评分汇总（平均分、评论数、星级分布）在同一次响应里。按实际返回的去重评论计费，每条 0.8 点。有效的空结果记 0 点。评论保持平台原文。Naver Shopping 是韩文，不翻译。按商品拉取，不需要卖家账号。
+产品页是 [reviewCollection API](https://www.pangolinfo.com/review-collection-api/)。一个 Pangolinfo API Key 返回这七个平台的商品评论和商品详情，包括评分汇总。评论和评分汇总（平均分、评论数、星级分布）在同一次响应里。按实际返回的去重评论计费，每条 0.8 积点。有效的空结果记 0 积点。评论保持平台原文。Naver Shopping 是韩文，不翻译。按商品拉取，不需要卖家账号。
 
-响应字段是 `code`、`message`、`pointCost`、`data`。每个平台的路径不同。下面的例子请求的是 Target 评论，其他平台用各自的路径。概览：https://docs.pangolinfo.com/cn-api-reference/reviewCollection/overview
+注册免费账号，不需要信用卡，也不会有销售来电。注册后在控制台复制 API Key。免费额度是每月 60 积点。
+
+- [中文注册](https://tool.pangolinfo.com/#/system/login?mode=register)
+- [English](https://tool.pangolinfo.com/#/en/system/login?mode=register)
+
+响应字段是 `code`、`message`、`pointCost`、`data`。每个平台的路径不同。下面的例子请求的是 Target 评论，其他平台用各自的路径。概览：[reviewCollection 文档](https://docs.pangolinfo.com/cn-api-reference/reviewCollection/overview)
 
 ```bash
 curl --request POST \
@@ -241,11 +246,6 @@ curl --request POST \
   --header 'Content-Type: application/json' \
   --data '{ "productId": "94409105", "page": 1, "pageSize": 50, "includeNative": true }'
 ```
-
-注册免费账号，不需要信用卡，也不会有销售来电。注册后在控制台复制 API Key。免费额度是每月 60 credits。
-
-- 中文：https://tool.pangolinfo.com/#/system/login?mode=register
-- English：https://tool.pangolinfo.com/#/en/system/login?mode=register
 
 `python -m playbook analyze --csv` 只读本地 CSV，不会调用 Pangolinfo。`PLAYBOOK_API_KEY` 是这次分析用的模型密钥。上面请求里的 Bearer Token 是 Pangolinfo 的数据接口密钥。拿到评论后，整理成列与 `samples/reviews.csv` 一致的 CSV，再运行 analyze。
 

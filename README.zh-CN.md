@@ -131,7 +131,7 @@ F 为该痛点负面提及率除以本次最高值。S 为严重度 1–5。G �
 
 ## 质量标准
 
-以下是发布门槛目标，实测结果由评测脚本生成后填入。
+以下是整套评测集的发布门槛。表里的实测保持待测。`eval/run_eval.py` 不把这 223 行算成 Cohen’s κ、方面 F1、混合评论倾向准确率或安全召回，也没有覆盖每一行的模型预测。
 
 | 指标 | 目标 | 实测 |
 |---|---|---|
@@ -141,11 +141,11 @@ F 为该痛点负面提及率除以本次最高值。S 为严重度 1–5。G �
 | 混合评论的倾向准确率 | ≥ 0.85 | 待测 |
 | 安全问题召回率 | ≥ 0.95 | 待测 |
 
-评测集至少 200 条，其中难例不少于一半，两人独立标注。
+标注表有 223 条合成评论。标注人 A、标注人 B 和裁定金标都是 223/223。难例不少于一半。Cohen’s κ 没有计算。`eval/results.md` 里另有一节，只对照委托方在 H01-H20 上的抽取，以及 H15、H16、H20 的复核。
 
 ## 快速开始
 
-不需要 API Key 的演示，会在样例数据上回放缓存结果，并在输出里标明这是回放。演示不调用模型。分析自己的数据时，需要配置云端或本地模型。提示词尚未在任何模型上测试（尚未测试 / not tested）。
+不需要 API Key 的演示，会在样例数据上回放缓存结果，并在输出里标明这是回放。演示不调用模型。分析自己的数据时，需要配置云端或本地模型。委托方用 Gemini 4 Neon 和 Claude Sonnet 5.5 在 20 条合成难例 H01-H20 上运行了 extract-v0.1，并用 Gemini Neon 和权威 Claude 复核（t58）在 H15、H16、H20 上运行了 verify-v0.1。这两条提示词都没有在整张 223 行标注表上运行。
 
 ```bash
 python3 -m venv .venv
@@ -171,12 +171,14 @@ python -m playbook analyze --csv path/to/reviews.csv
 - [方面词表](templates/taxonomy.yaml)
 - [手工打标说明](templates/labeling_prompt.md)
 - [评分表](templates/scoring_sheet.md)
-- [抽取提示词](prompts/extract.md)（`extract-v0.1`，尚未测试 / not tested）
-- [复核提示词](prompts/verify.md)（`verify-v0.1`，尚未测试 / not tested）
-- [待标注表](eval/annotation_sheet.csv)（合成数据，金标列为空）
+- [抽取提示词](prompts/extract.md)（`extract-v0.1`，委托方已在 H01-H20 上运行）
+- [复核提示词](prompts/verify.md)（`verify-v0.1`，委托方已在 H15、H16、H20 上运行）
+- [标注表](eval/annotation_sheet.csv)（合成数据；A 223/223，B 223/223，裁定 223/223）
+- [裁定工作簿](eval/annotation_sheet.xlsx)（标注表、怎么填金标、裁定说明）
 - [标注表说明](eval/annotation_sheet.md)
+- [委托方的模型输出](eval/model_outputs/README.md)
 - [评测脚本](eval/run_eval.py)
-- [评测结果](eval/results.md)（没实测的指标保持待测）
+- [评测结果](eval/results.md)（整表指标保持待测；H01-H20 和三条复核单独计分）
 - [20 条难例草稿](eval/hard_examples_20_extractions.md)
 
 ## 数据源

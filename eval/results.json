@@ -1,6 +1,6 @@
 {
-  "gold_columns_empty": true,
-  "models_tested_note": "尚未测试 / not tested",
+  "gold_columns_empty": false,
+  "models_tested_note": "extract-v0.1 was run by the owner on the 20 synthetic hard examples H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5. It was not run on the 223-row annotation sheet. | verify-v0.1 was run on the three rechecked reviews H15, H16, and H20 with Gemini Neon and the authoritative Claude verify (t58). It was not run on the 223-row annotation sheet.",
   "model_calls": 0,
   "quality": [
     {
@@ -9,7 +9,7 @@
       "metric_zh": "相对金标的整条倾向准确率",
       "target": "—",
       "measured": "待测",
-      "note": "金标列为空，未计算。"
+      "note": "金标已填写。本脚本不把整张标注表解析成自动质量分，也没有覆盖全部行的模型预测，未计算。"
     },
     {
       "method": "keywords",
@@ -17,7 +17,7 @@
       "metric_zh": "方面 F1",
       "target": "≥ 0.80",
       "measured": "待测",
-      "note": "关键词规则只是对照基线，不做否定处理。金标列为空，未计算。"
+      "note": "关键词规则只是对照基线，不做否定处理。金标已填写。本脚本不把整张标注表解析成自动质量分，也没有覆盖全部行的模型预测，未计算。"
     },
     {
       "method": "keywords",
@@ -25,7 +25,7 @@
       "metric_zh": "混合评论的倾向准确率",
       "target": "≥ 0.85",
       "measured": "待测",
-      "note": "金标列为空，未计算。"
+      "note": "金标已填写。本脚本不把整张标注表解析成自动质量分，也没有覆盖全部行的模型预测，未计算。"
     },
     {
       "method": "opinion-level AI",
@@ -33,7 +33,7 @@
       "metric_zh": "证据可在原文中找到",
       "target": "100%",
       "measured": "33/33",
-      "note": "只检查 20 条抽取草稿的偏移。不是模型测试，也不是人工金标。标注表上没有观点预测。"
+      "note": "只检查抽取草稿的偏移。不是委托方的模型运行，也不是人工金标。这张 223 行标注表没有模型预测列。"
     },
     {
       "method": "opinion-level AI",
@@ -41,7 +41,7 @@
       "metric_zh": "标注表上的模型运行",
       "target": "—",
       "measured": "待测",
-      "note": "未配置模型。提示词状态：尚未测试 / not tested。无密钥回放缓存不覆盖这张标注表。"
+      "note": "这张 223 行标注表没有覆盖全部行的模型预测。extract-v0.1 的委托方运行只覆盖 H01-H20，verify-v0.1 只覆盖 H15、H16、H20。无密钥回放缓存不覆盖这张标注表。"
     },
     {
       "method": "opinion-level AI",
@@ -49,7 +49,7 @@
       "metric_zh": "人工标注一致性（Cohen’s κ）",
       "target": "≥ 0.70",
       "measured": "待测",
-      "note": "需要两名标注者。金标列为空，未计算。"
+      "note": "A 与 B 都已填写。Cohen’s κ 未计算。运行计数里的逐字相同行数不是 κ。"
     },
     {
       "method": "opinion-level AI",
@@ -57,7 +57,7 @@
       "metric_zh": "方面识别 F1",
       "target": "≥ 0.80",
       "measured": "待测",
-      "note": "金标列为空，未计算。"
+      "note": "金标已填写。本脚本不把整张标注表解析成自动质量分，也没有覆盖全部行的模型预测，未计算。"
     },
     {
       "method": "opinion-level AI",
@@ -65,7 +65,7 @@
       "metric_zh": "混合评论的倾向准确率",
       "target": "≥ 0.85",
       "measured": "待测",
-      "note": "金标列为空，未计算。"
+      "note": "金标已填写。本脚本不把整张标注表解析成自动质量分，也没有覆盖全部行的模型预测，未计算。"
     },
     {
       "method": "opinion-level AI",
@@ -73,7 +73,7 @@
       "metric_zh": "安全问题召回率",
       "target": "≥ 0.95",
       "measured": "待测",
-      "note": "金标列为空，未计算。"
+      "note": "金标已填写。本脚本不把整张标注表解析成自动质量分，也没有覆盖全部行的模型预测，未计算。"
     }
   ],
   "draft_evidence": {
@@ -84,11 +84,770 @@
     "measured": "33/33",
     "failures": []
   },
+  "scoped_comparison": {
+    "cohens_kappa": null,
+    "cohens_kappa_note": "未计算。",
+    "gold_column": "gold_adjudicated",
+    "aspect_match": "exact string",
+    "outputs": [
+      {
+        "model": "Gemini 4 Neon",
+        "label": "Gemini 4 Neon",
+        "task": "extract",
+        "prompt": "extract-v0.1",
+        "file": "eval/model_outputs/extract-gemini-4-neon-h01-h20.json",
+        "reviews": [
+          "H01",
+          "H02",
+          "H03",
+          "H04",
+          "H05",
+          "H06",
+          "H07",
+          "H08",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H13",
+          "H14",
+          "H15",
+          "H16",
+          "H17",
+          "H18",
+          "H19",
+          "H20"
+        ],
+        "full_review": true,
+        "evidence": {
+          "checked": 33,
+          "failed": 0,
+          "measured": "33/33"
+        },
+        "span": {
+          "gold_opinions": 33,
+          "predicted_opinions": 33,
+          "matched": 33,
+          "gold_only": 0,
+          "predicted_only": 0
+        },
+        "fields": {
+          "aspect": {
+            "matched": 22,
+            "total": 33,
+            "display": "22/33"
+          },
+          "polarity": {
+            "matched": 33,
+            "total": 33,
+            "display": "33/33"
+          },
+          "type": {
+            "matched": 32,
+            "total": 33,
+            "display": "32/33"
+          },
+          "consequences": {
+            "matched": 31,
+            "total": 33,
+            "display": "31/33"
+          },
+          "intensity": {
+            "matched": 26,
+            "total": 33,
+            "display": "26/33"
+          },
+          "experienced": {
+            "matched": 33,
+            "total": 33,
+            "display": "33/33"
+          },
+          "confidence": {
+            "matched": 33,
+            "total": 33,
+            "display": "33/33"
+          },
+          "context": {
+            "matched": 32,
+            "total": 33,
+            "display": "32/33"
+          }
+        },
+        "mixed_polarity": {
+          "matched": 23,
+          "total": 23,
+          "display": "23/23"
+        },
+        "aspect_set_f1": 0.6206896551724138,
+        "aspect_set_f1_display": "0.6207",
+        "aspect_set_counts": {
+          "tp": 18,
+          "fp": 11,
+          "fn": 11
+        },
+        "safety": {
+          "matched": 1,
+          "total": 1,
+          "display": "1/1"
+        },
+        "aspect_pairs": [
+          {
+            "gold": "整体/满意度",
+            "predicted": "质量/整体",
+            "count": 3
+          },
+          {
+            "gold": "气味/异味",
+            "predicted": "材质/气味",
+            "count": 2
+          },
+          {
+            "gold": "耐久/破损",
+            "predicted": "质量/耐久",
+            "count": 2
+          },
+          {
+            "gold": "价格/性价比",
+            "predicted": "交易/价格",
+            "count": 1
+          },
+          {
+            "gold": "安全/割伤",
+            "predicted": "结构/杯盖边缘",
+            "count": 1
+          },
+          {
+            "gold": "物流/时效",
+            "predicted": "服务/物流",
+            "count": 1
+          },
+          {
+            "gold": "耐久/整体",
+            "predicted": "质量/耐久",
+            "count": 1
+          }
+        ],
+        "spotlights": [
+          {
+            "reviewId": "H15",
+            "evidence": "快递太慢",
+            "gold": {
+              "aspect": "物流/时效",
+              "polarity": "negative",
+              "intensity": 2,
+              "type": "logistics_service",
+              "consequences": [
+                "inconvenience"
+              ]
+            },
+            "predicted": {
+              "aspect": "服务/物流",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "logistics_service",
+              "consequences": [
+                "inconvenience"
+              ]
+            }
+          },
+          {
+            "reviewId": "H16",
+            "evidence": "但一周后杯盖开始漏水，把电脑包弄湿了",
+            "gold": {
+              "aspect": "结构/密封",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "functional_failure",
+                "property_damage"
+              ]
+            },
+            "predicted": {
+              "aspect": "结构/密封",
+              "polarity": "negative",
+              "intensity": 2,
+              "type": "defect",
+              "consequences": [
+                "functional_failure",
+                "property_damage"
+              ]
+            }
+          },
+          {
+            "reviewId": "H20",
+            "evidence": "太贴心了，杯盖边缘锋利得能割手",
+            "gold": {
+              "aspect": "安全/割伤",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "safety"
+              ]
+            },
+            "predicted": {
+              "aspect": "结构/杯盖边缘",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "safety"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "model": "Claude Sonnet 5.5",
+        "label": "Claude Sonnet 5.5",
+        "task": "extract",
+        "prompt": "extract-v0.1",
+        "file": "eval/model_outputs/extract-claude-sonnet-5.5-h01-h20.json",
+        "reviews": [
+          "H01",
+          "H02",
+          "H03",
+          "H04",
+          "H05",
+          "H06",
+          "H07",
+          "H08",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H13",
+          "H14",
+          "H15",
+          "H16",
+          "H17",
+          "H18",
+          "H19",
+          "H20"
+        ],
+        "full_review": true,
+        "evidence": {
+          "checked": 33,
+          "failed": 0,
+          "measured": "33/33"
+        },
+        "span": {
+          "gold_opinions": 33,
+          "predicted_opinions": 33,
+          "matched": 33,
+          "gold_only": 0,
+          "predicted_only": 0
+        },
+        "fields": {
+          "aspect": {
+            "matched": 22,
+            "total": 33,
+            "display": "22/33"
+          },
+          "polarity": {
+            "matched": 33,
+            "total": 33,
+            "display": "33/33"
+          },
+          "type": {
+            "matched": 32,
+            "total": 33,
+            "display": "32/33"
+          },
+          "consequences": {
+            "matched": 30,
+            "total": 33,
+            "display": "30/33"
+          },
+          "intensity": {
+            "matched": 27,
+            "total": 33,
+            "display": "27/33"
+          },
+          "experienced": {
+            "matched": 33,
+            "total": 33,
+            "display": "33/33"
+          },
+          "confidence": {
+            "matched": 31,
+            "total": 33,
+            "display": "31/33"
+          },
+          "context": {
+            "matched": 28,
+            "total": 33,
+            "display": "28/33"
+          }
+        },
+        "mixed_polarity": {
+          "matched": 23,
+          "total": 23,
+          "display": "23/23"
+        },
+        "aspect_set_f1": 0.6206896551724138,
+        "aspect_set_f1_display": "0.6207",
+        "aspect_set_counts": {
+          "tp": 18,
+          "fp": 11,
+          "fn": 11
+        },
+        "safety": {
+          "matched": 1,
+          "total": 1,
+          "display": "1/1"
+        },
+        "aspect_pairs": [
+          {
+            "gold": "整体/满意度",
+            "predicted": "质量/整体",
+            "count": 3
+          },
+          {
+            "gold": "气味/异味",
+            "predicted": "材质/气味",
+            "count": 2
+          },
+          {
+            "gold": "耐久/破损",
+            "predicted": "质量/耐久",
+            "count": 2
+          },
+          {
+            "gold": "价格/性价比",
+            "predicted": "交易/价格",
+            "count": 1
+          },
+          {
+            "gold": "安全/割伤",
+            "predicted": "结构/杯盖边缘",
+            "count": 1
+          },
+          {
+            "gold": "物流/时效",
+            "predicted": "服务/物流",
+            "count": 1
+          },
+          {
+            "gold": "耐久/整体",
+            "predicted": "质量/耐久",
+            "count": 1
+          }
+        ],
+        "spotlights": [
+          {
+            "reviewId": "H15",
+            "evidence": "快递太慢",
+            "gold": {
+              "aspect": "物流/时效",
+              "polarity": "negative",
+              "intensity": 2,
+              "type": "logistics_service",
+              "consequences": [
+                "inconvenience"
+              ]
+            },
+            "predicted": {
+              "aspect": "服务/物流",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "logistics_service",
+              "consequences": [
+                "none"
+              ]
+            }
+          },
+          {
+            "reviewId": "H16",
+            "evidence": "但一周后杯盖开始漏水，把电脑包弄湿了",
+            "gold": {
+              "aspect": "结构/密封",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "functional_failure",
+                "property_damage"
+              ]
+            },
+            "predicted": {
+              "aspect": "结构/密封",
+              "polarity": "negative",
+              "intensity": 2,
+              "type": "defect",
+              "consequences": [
+                "functional_failure",
+                "property_damage"
+              ]
+            }
+          },
+          {
+            "reviewId": "H20",
+            "evidence": "太贴心了，杯盖边缘锋利得能割手",
+            "gold": {
+              "aspect": "安全/割伤",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "safety"
+              ]
+            },
+            "predicted": {
+              "aspect": "结构/杯盖边缘",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "safety"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "model": "Gemini Neon",
+        "label": "Gemini Neon",
+        "task": "verify",
+        "prompt": "verify-v0.1",
+        "file": "eval/model_outputs/verify-gemini-neon-h15-h16-h20.json",
+        "reviews": [
+          "H15",
+          "H16",
+          "H20"
+        ],
+        "full_review": false,
+        "evidence": {
+          "checked": 4,
+          "failed": 0,
+          "measured": "4/4"
+        },
+        "span": {
+          "gold_opinions": 6,
+          "predicted_opinions": 4,
+          "matched": 4,
+          "gold_only": 2,
+          "predicted_only": 0
+        },
+        "fields": {
+          "aspect": {
+            "matched": 1,
+            "total": 4,
+            "display": "1/4"
+          },
+          "polarity": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "type": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "consequences": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "intensity": {
+            "matched": 2,
+            "total": 4,
+            "display": "2/4"
+          },
+          "experienced": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "confidence": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "context": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          }
+        },
+        "mixed_polarity": null,
+        "aspect_set_f1": null,
+        "aspect_set_f1_display": null,
+        "aspect_set_counts": null,
+        "safety": {
+          "matched": 1,
+          "total": 1,
+          "display": "1/1"
+        },
+        "aspect_pairs": [
+          {
+            "gold": "安全/割伤",
+            "predicted": "结构/杯盖边缘",
+            "count": 1
+          },
+          {
+            "gold": "整体/满意度",
+            "predicted": "质量/整体",
+            "count": 1
+          },
+          {
+            "gold": "物流/时效",
+            "predicted": "服务/物流",
+            "count": 1
+          }
+        ],
+        "spotlights": [
+          {
+            "reviewId": "H15",
+            "evidence": "快递太慢",
+            "gold": {
+              "aspect": "物流/时效",
+              "polarity": "negative",
+              "intensity": 2,
+              "type": "logistics_service",
+              "consequences": [
+                "inconvenience"
+              ]
+            },
+            "predicted": {
+              "aspect": "服务/物流",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "logistics_service",
+              "consequences": [
+                "inconvenience"
+              ]
+            }
+          },
+          {
+            "reviewId": "H16",
+            "evidence": "但一周后杯盖开始漏水，把电脑包弄湿了",
+            "gold": {
+              "aspect": "结构/密封",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "functional_failure",
+                "property_damage"
+              ]
+            },
+            "predicted": {
+              "aspect": "结构/密封",
+              "polarity": "negative",
+              "intensity": 2,
+              "type": "defect",
+              "consequences": [
+                "functional_failure",
+                "property_damage"
+              ]
+            }
+          },
+          {
+            "reviewId": "H20",
+            "evidence": "太贴心了，杯盖边缘锋利得能割手",
+            "gold": {
+              "aspect": "安全/割伤",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "safety"
+              ]
+            },
+            "predicted": {
+              "aspect": "结构/杯盖边缘",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "safety"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "model": "Claude authoritative t58",
+        "label": "权威 Claude（t58）",
+        "task": "verify",
+        "prompt": "verify-v0.1",
+        "file": "eval/model_outputs/verify-claude-authoritative-t58-h15-h16-h20.json",
+        "reviews": [
+          "H15",
+          "H16",
+          "H20"
+        ],
+        "full_review": false,
+        "evidence": {
+          "checked": 4,
+          "failed": 0,
+          "measured": "4/4"
+        },
+        "span": {
+          "gold_opinions": 6,
+          "predicted_opinions": 4,
+          "matched": 4,
+          "gold_only": 2,
+          "predicted_only": 0
+        },
+        "fields": {
+          "aspect": {
+            "matched": 1,
+            "total": 4,
+            "display": "1/4"
+          },
+          "polarity": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "type": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "consequences": {
+            "matched": 3,
+            "total": 4,
+            "display": "3/4"
+          },
+          "intensity": {
+            "matched": 2,
+            "total": 4,
+            "display": "2/4"
+          },
+          "experienced": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "confidence": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          },
+          "context": {
+            "matched": 4,
+            "total": 4,
+            "display": "4/4"
+          }
+        },
+        "mixed_polarity": null,
+        "aspect_set_f1": null,
+        "aspect_set_f1_display": null,
+        "aspect_set_counts": null,
+        "safety": {
+          "matched": 1,
+          "total": 1,
+          "display": "1/1"
+        },
+        "aspect_pairs": [
+          {
+            "gold": "安全/割伤",
+            "predicted": "结构/杯盖边缘",
+            "count": 1
+          },
+          {
+            "gold": "整体/满意度",
+            "predicted": "质量/整体",
+            "count": 1
+          },
+          {
+            "gold": "物流/时效",
+            "predicted": "服务/物流",
+            "count": 1
+          }
+        ],
+        "spotlights": [
+          {
+            "reviewId": "H15",
+            "evidence": "快递太慢",
+            "gold": {
+              "aspect": "物流/时效",
+              "polarity": "negative",
+              "intensity": 2,
+              "type": "logistics_service",
+              "consequences": [
+                "inconvenience"
+              ]
+            },
+            "predicted": {
+              "aspect": "服务/物流",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "logistics_service",
+              "consequences": [
+                "none"
+              ]
+            }
+          },
+          {
+            "reviewId": "H16",
+            "evidence": "但一周后杯盖开始漏水，把电脑包弄湿了",
+            "gold": {
+              "aspect": "结构/密封",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "functional_failure",
+                "property_damage"
+              ]
+            },
+            "predicted": {
+              "aspect": "结构/密封",
+              "polarity": "negative",
+              "intensity": 2,
+              "type": "defect",
+              "consequences": [
+                "functional_failure",
+                "property_damage"
+              ]
+            }
+          },
+          {
+            "reviewId": "H20",
+            "evidence": "太贴心了，杯盖边缘锋利得能割手",
+            "gold": {
+              "aspect": "安全/割伤",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "safety"
+              ]
+            },
+            "predicted": {
+              "aspect": "结构/杯盖边缘",
+              "polarity": "negative",
+              "intensity": 3,
+              "type": "defect",
+              "consequences": [
+                "safety"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
   "counts": {
     "sheet_rows": 223,
     "hard_rows": 164,
     "hard_ratio": 0.7354260089686099,
-    "gold_cells_filled": 0,
+    "gold_cells_filled": 669,
+    "gold_filled": {
+      "gold_annotator_a": 223,
+      "gold_annotator_b": 223,
+      "gold_adjudicated": 223,
+      "adjudicated_by": 0,
+      "adjudication_note": 223
+    },
+    "annotator_exact_rows": 28,
+    "annotator_differ_rows": 195,
     "stars_only_labels": {
       "positive": 90,
       "neutral": 44,

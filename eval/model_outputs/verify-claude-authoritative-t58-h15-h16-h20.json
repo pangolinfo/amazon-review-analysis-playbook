@@ -1,0 +1,108 @@
+{
+  "results": [
+    {
+      "reviewId": "H15",
+      "opinions": [
+        {
+          "reviewId": "H15",
+          "evidence": "杯子好",
+          "start": 0,
+          "end": 3,
+          "aspect": "质量/整体",
+          "polarity": "positive",
+          "intensity": 2,
+          "type": "advantage",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        },
+        {
+          "reviewId": "H15",
+          "evidence": "快递太慢",
+          "start": 4,
+          "end": 8,
+          "aspect": "服务/物流",
+          "polarity": "negative",
+          "intensity": 3,
+          "type": "logistics_service",
+          "consequences": [
+            "none"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H16",
+      "opinions": [
+        {
+          "reviewId": "H16",
+          "evidence": "但一周后杯盖开始漏水，把电脑包弄湿了",
+          "start": 11,
+          "end": 29,
+          "aspect": "结构/密封",
+          "polarity": "negative",
+          "intensity": 2,
+          "type": "defect",
+          "consequences": [
+            "functional_failure",
+            "property_damage"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": "一周后",
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "reviewId": "H20",
+      "opinions": [
+        {
+          "reviewId": "H20",
+          "evidence": "太贴心了，杯盖边缘锋利得能割手",
+          "start": 0,
+          "end": 15,
+          "aspect": "结构/杯盖边缘",
+          "polarity": "negative",
+          "intensity": 3,
+          "type": "defect",
+          "consequences": [
+            "safety"
+          ],
+          "context": {
+            "scenario": null,
+            "usageDuration": null,
+            "variant": null,
+            "condition": null,
+            "comparisonTarget": null
+          },
+          "experienced": "experienced",
+          "confidence": "high"
+        }
+      ]
+    }
+  ]
+}

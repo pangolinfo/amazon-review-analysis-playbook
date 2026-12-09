@@ -19,6 +19,7 @@ from pathlib import Path
 from playbook.paths import prompts_dir
 
 
+# Used only when a prompt file still has this sentinel, or has no run note.
 MODELS_TESTED_NOTE = "尚未测试 / not tested"
 
 

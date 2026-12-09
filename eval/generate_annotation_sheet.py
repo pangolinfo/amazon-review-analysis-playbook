@@ -1,6 +1,8 @@
 """Build the synthetic annotation sheet.
 
-Gold columns are left blank. The sheet is deterministic.
+`build_rows` leaves the gold columns blank. That blank sheet is not the
+committed file. `eval/annotation_sheet.csv` is the adjudicated export.
+`main` refuses to overwrite it once any gold cell is filled.
 """
 
 from __future__ import annotations
@@ -456,10 +458,22 @@ def write_sheet(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def committed_gold_is_filled(path: Path) -> bool:
+    if not path.exists():
+        return False
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    return any((row.get(column) or "").strip() for row in rows for column in GOLD_COLUMNS)
+
+
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
-    rows = build_rows(root)
     destination = root / "eval" / "annotation_sheet.csv"
+    if committed_gold_is_filled(destination):
+        raise SystemExit(
+            "refusing to overwrite eval/annotation_sheet.csv because gold columns are filled"
+        )
+    rows = build_rows(root)
     write_sheet(destination, rows)
     hard = sum(1 for row in rows if row["hard_case"] == "yes")
     print(f"wrote {destination} rows={len(rows)} hard={hard}")

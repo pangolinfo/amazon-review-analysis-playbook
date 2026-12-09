@@ -1,8 +1,7 @@
-"""Metric functions used when gold labels exist.
+"""Metric functions used when a caller has already paired gold and predictions.
 
-The annotation sheet ships with empty gold columns. Callers must return
-待测 instead of calling these on empty input and treating the result as a
-quality score.
+The full annotation sheet's release scores stay 待测 in eval/run_eval.py.
+Call these only on a scope that is actually paired, and label that scope.
 """
 
 from __future__ import annotations

@@ -14,7 +14,7 @@ import copy
 from playbook.analysis_text import build_analysis_text
 from playbook.cache import cache_key
 from playbook.cost import CostGuard
-from playbook.llm import build_messages, parse_opinions_payload, system_text
+from playbook.llm import build_messages, models_tested_note, parse_opinions_payload, system_text
 from playbook.scoring import aggregate_opinions
 from playbook.taxonomy import Taxonomy
 from playbook.validate import validate_opinion, validate_review
@@ -186,7 +186,7 @@ def run_pipeline(
         "mode": mode,
         "replay": mode == "replay",
         "label": "REPLAY / 回放" if mode == "replay" else "LIVE",
-        "models_tested_note": extract_prompt.get("models_tested_note") or "尚未测试 / not tested",
+        "models_tested_note": models_tested_note(),
         "prompt_versions": {
             "extract": extract_prompt["version"],
             "verify": verify_prompt["version"],

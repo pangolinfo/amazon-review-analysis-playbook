@@ -1,8 +1,8 @@
 {
   "kind": "replay",
-  "label": "REPLAY / 回放. Cached draft extractions for the bundled sample. Not a live model call. No model was tested. 尚未测试 / not tested.",
+  "label": "REPLAY / 回放. Cached draft extractions for the bundled sample. Not a live model call. This cache is not the owner-run Gemini 4 Neon or Claude Sonnet 5.5 output.",
   "models_tested": [],
-  "models_tested_note": "尚未测试 / not tested",
+  "models_tested_note": "This replay cache is not a model run. extract-v0.1 was run by the owner on H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5. verify-v0.1 was run on H15, H16, and H20. Those outputs are stored under eval/model_outputs/ and are not this cache.",
   "prompt_version": "extract-v0.1",
   "model": null,
   "token_usage": null,

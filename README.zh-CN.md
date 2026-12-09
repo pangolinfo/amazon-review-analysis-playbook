@@ -4,6 +4,8 @@
 
 用 AI 把每条评论拆成独立观点，附原文证据，再转成选品、迭代和产品开发决策。
 
+[English](README.md) | **简体中文** | [日本語](README.ja.md) | [Deutsch](README.de.md)
+
 [使用方法](#使用方法) | [方法论](#方法论) | [质量标准](#质量标准) | [数据源](#数据源)
 
 ## 你是不是也遇到过这些问题
@@ -205,7 +207,9 @@ python eval/run_eval.py
 
 ### 相关文件
 
-- [英文说明](README.md)
+- [English](README.md)
+- [日本語](README.ja.md)
+- [Deutsch](README.de.md)
 - [标注规范](docs/standard/annotation-guide.md)
 - [观点 Schema](schema/opinion_unit.schema.json)
 - [评论 Schema](schema/review.schema.json)

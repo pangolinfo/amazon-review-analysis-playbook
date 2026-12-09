@@ -67,7 +67,7 @@ Each opinion records:
 | aspect | Two levels, such as structure/seal |
 | polarity | Positive, negative, neutral, uncertain |
 | intensity | 1–3. This is how strongly the opinion is worded, not severity |
-| type | Advantage, defect, unmet need, expectation mismatch, logistics or service, suggestion, other. Required. No blanks. A pure positive selling point is “advantage”. A neutral statement that fits nowhere else is “other” |
+| type | Advantage, defect, unmet need, expectation mismatch, logistics or service, suggestion, other. Required. No blanks. A pure positive selling point is “advantage”. A neutral statement that fits nowhere else is “other”. A worry or hypothesis that cannot be placed in a more specific type is “other” |
 | consequences | An array. Allowed values: none, inconvenience, functional failure, return, property damage, safety. “None” cannot sit beside another value |
 | context | Fixed keys: scenario, usageDuration, variant, condition, comparisonTarget. If it isn’t mentioned, use null. Do not guess. variant may come from review metadata |
 | experienced | Experienced firsthand, a worry or hypothesis, or reported by someone else |

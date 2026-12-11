@@ -235,7 +235,7 @@ The product page is the [reviewCollection API](https://www.pangolinfo.com/review
 Create a free account. No credit card, and no sales call. After registration, copy the API key from the console. The free tier is 60 credits per month.
 
 - [English](https://tool.pangolinfo.com/#/en/system/login?mode=register)
-- [中文](https://tool.pangolinfo.com/#/system/login?mode=register)
+- [Chinese](https://tool.pangolinfo.com/#/system/login?mode=register)
 
 A response has the fields `code`, `message`, `pointCost`, and `data`. The path is different for each platform. The example below requests Target reviews. The other platforms have their own paths. Overview: [reviewCollection API docs](https://docs.pangolinfo.com/en-api-reference/reviewCollection/overview)
 

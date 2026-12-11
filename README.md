@@ -147,7 +147,7 @@ The annotation sheet has 223 synthetic reviews. Annotator A, annotator B, and th
 
 ## How to use
 
-Pick the job you are doing: replay the sample, analyze your own CSV, or label by hand. Which hard examples have already been run, and why the full sheet is still not yet measured, sits in the [Quality bar](#quality-bar).
+Pick the job you are doing: replay the sample, analyze your own CSV, or label by hand. Which hard examples have already been run, and why the full sheet is still not measured, sits in the [Quality bar](#quality-bar).
 
 The command is still `python -m playbook`. `playbook` is the Python package name.
 
@@ -162,7 +162,7 @@ python -m pip install -e .
 python -m playbook demo
 ```
 
-`python -m playbook demo` reads `samples/reviews.csv` and `samples/replay_cache.json`. The first line of the report means “replay” and is printed exactly as **REPLAY / 回放**. The report says this is a cached replay on the sample and that no model was called. Model calls are 0. Token usage for that run is not recorded. When competitor share G and fix-ease E are missing, pain-point priority P is not yet measured. Next to P, the report prints the Chinese word for that status.
+`python -m playbook demo` reads `samples/reviews.csv` and `samples/replay_cache.json`. The first line of the report is the replay banner. The report says this is a cached replay on the sample and that no model was called. Model calls are 0. Token usage for that run is not recorded. When competitor share G and fix-ease E are missing, pain-point priority P is not yet measured.
 
 ### Analyze your own review CSV
 
@@ -187,7 +187,7 @@ The dollar cap and the token cap in `.env.example` can stay empty. That file doe
 python -m playbook analyze --csv path/to/reviews.csv
 ```
 
-You can leave `--category` off. The default is `drinkware_tumbler`, which is also the only category in `templates/taxonomy.yaml` today. The report starts with a live-analysis banner, printed exactly as **LIVE / 实时分析**, meaning a configured model was called.
+You can leave `--category` off. The default is `drinkware_tumbler`, which is also the only category in `templates/taxonomy.yaml` today. The report starts with the live-analysis banner, meaning a configured model was called.
 
 ### No code
 
@@ -219,7 +219,7 @@ What that eval script covers is in the [Quality bar](#quality-bar).
 - [Extract prompt](prompts/extract.md) (`extract-v0.1`, owner run on H01-H20)
 - [Verify prompt](prompts/verify.md) (`verify-v0.1`, owner run on H15, H16, H20)
 - [Annotation sheet](eval/annotation_sheet.csv) (synthetic; A 223/223, B 223/223, adjudicated 223/223)
-- [Adjudicated workbook](eval/annotation_sheet.xlsx) (sheets, in order: annotation table `标注表`, how to fill the gold labels `怎么填金标`, adjudication notes `裁定说明`)
+- [Adjudicated workbook](eval/annotation_sheet.xlsx) (sheets, in order: the annotation table, how to fill the gold labels, and adjudication notes)
 - [How to annotate](eval/annotation_sheet.md)
 - [Owner model outputs](eval/model_outputs/README.md)
 - [Evaluation script](eval/run_eval.py)

@@ -133,21 +133,21 @@ Reviews are not enough. Also check demand, margin, compliance, and patents.
 
 ## Quality bar
 
-These are release targets for a full evaluation set. The measured column below stays 待测. `eval/run_eval.py` does not turn the 223-row sheet into Cohen’s κ, aspect F1, mixed-review polarity accuracy, or safety recall, and there is no model prediction for every row.
+These are release targets for a full evaluation set. The measured column below is not yet measured. `eval/run_eval.py` does not turn the 223-row sheet into Cohen’s κ, aspect F1, mixed-review polarity accuracy, or safety recall, and there is no model prediction for every row.
 
 | Metric | Target | Measured |
 |---|---|---|
-| Evidence can be found in the source text | 100% | 待测 |
-| Agreement between human annotators (Cohen’s κ) | ≥ 0.70 | 待测 |
-| Aspect F1 | ≥ 0.80 | 待测 |
-| Polarity accuracy on mixed reviews | ≥ 0.85 | 待测 |
-| Safety recall | ≥ 0.95 | 待测 |
+| Evidence can be found in the source text | 100% | not yet measured |
+| Agreement between human annotators (Cohen’s κ) | ≥ 0.70 | not yet measured |
+| Aspect F1 | ≥ 0.80 | not yet measured |
+| Polarity accuracy on mixed reviews | ≥ 0.85 | not yet measured |
+| Safety recall | ≥ 0.95 | not yet measured |
 
 The annotation sheet has 223 synthetic reviews. Annotator A, annotator B, and the adjudicated gold are filled on all 223 rows. At least half the rows are hard cases. Cohen’s κ has not been calculated. The owner ran extract-v0.1 on H01-H20 with Gemini 4 Neon and Claude Sonnet 5.5, and ran verify-v0.1 on H15, H16, and H20 with Gemini Neon and the authoritative Claude verify (t58). Those two prompts were not run on the full 223-row sheet. A separate comparison in `eval/results.md` covers only that extraction and those three verify reviews.
 
 ## How to use
 
-Pick the job you are doing: replay the sample, analyze your own CSV, or label by hand. Which hard examples have already been run, and why the full sheet is still 待测, sits in the [Quality bar](#quality-bar).
+Pick the job you are doing: replay the sample, analyze your own CSV, or label by hand. Which hard examples have already been run, and why the full sheet is still not measured, sits in the [Quality bar](#quality-bar).
 
 The command is still `python -m playbook`. `playbook` is the Python package name.
 
@@ -162,7 +162,7 @@ python -m pip install -e .
 python -m playbook demo
 ```
 
-`python -m playbook demo` reads `samples/reviews.csv` and `samples/replay_cache.json`. The first line of the report is **REPLAY / 回放**. The report says this is a cached replay on the sample and that no model was called. Model calls are 0. Token usage for that run is not recorded. When competitor share G and fix-ease E are missing, pain-point priority P is **待测**.
+`python -m playbook demo` reads `samples/reviews.csv` and `samples/replay_cache.json`. The first line of the report is the replay banner. The report says this is a cached replay on the sample and that no model was called. Model calls are 0. Token usage for that run is not recorded. When competitor share G and fix-ease E are missing, pain-point priority P is not yet measured.
 
 ### Analyze your own review CSV
 
@@ -187,7 +187,7 @@ The dollar cap and the token cap in `.env.example` can stay empty. That file doe
 python -m playbook analyze --csv path/to/reviews.csv
 ```
 
-You can leave `--category` off. The default is `drinkware_tumbler`, which is also the only category in `templates/taxonomy.yaml` today. The report starts with **LIVE / 实时分析**, meaning a configured model was called.
+You can leave `--category` off. The default is `drinkware_tumbler`, which is also the only category in `templates/taxonomy.yaml` today. The report starts with the live-analysis banner, meaning a configured model was called.
 
 ### No code
 
@@ -219,11 +219,11 @@ What that eval script covers is in the [Quality bar](#quality-bar).
 - [Extract prompt](prompts/extract.md) (`extract-v0.1`, owner run on H01-H20)
 - [Verify prompt](prompts/verify.md) (`verify-v0.1`, owner run on H15, H16, H20)
 - [Annotation sheet](eval/annotation_sheet.csv) (synthetic; A 223/223, B 223/223, adjudicated 223/223)
-- [Adjudicated workbook](eval/annotation_sheet.xlsx) (标注表, 怎么填金标, 裁定说明)
+- [Adjudicated workbook](eval/annotation_sheet.xlsx) (sheets, in order: the annotation table, how to fill the gold labels, and adjudication notes)
 - [How to annotate](eval/annotation_sheet.md)
 - [Owner model outputs](eval/model_outputs/README.md)
 - [Evaluation script](eval/run_eval.py)
-- [Results](eval/results.md) (full-sheet metrics stay 待测; H01-H20 and the three verify reviews are scored separately)
+- [Results](eval/results.md) (full-sheet metrics stay not yet measured; H01-H20 and the three verify reviews are scored separately)
 - [20 hard-example drafts](eval/hard_examples_20_extractions.md)
 
 ## Data sources
